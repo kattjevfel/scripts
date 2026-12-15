@@ -5,7 +5,7 @@ inputfile="${*:3}"
 if [[ "$1" = png ]]; then
     webpifier.sh "${inputfile}" >/dev/null
 elif [[ "$1" = jpg ]] || [[ "$1" = jpeg ]]; then
-    if [[ "$2" = kemono ]]; then
+    if [[ "$2" = kemono || "$2" = pawchive ]]; then
         # shellcheck disable=SC2312
         identify -format "%G %i\n" "${inputfile}" 2>/dev/null | grep -Po '1200x630 \K.*' | while IFS= read -r file; do rm -f -- "${file}"; done
     else
