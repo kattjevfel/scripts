@@ -26,7 +26,7 @@ lgtvnotification() {
 }
 
 luna-send -n 1 -f luna://com.webos.service.capture/executeOneShot \
-    "{\"path\":\"${fullsavepath}\",\"method\":\"GRAPHIC\",\"format\":\"${fileformat}\",\"width\":${resolution_width},\"height\":${resolution_height}}"
+    "{\"path\":\"${fullsavepath}\",\"method\":\"DISPLAY\",\"format\":\"${fileformat}\",\"width\":${resolution_width},\"height\":${resolution_height}}"
 
 # Exit if file is empty (no screenshot taken)
 if [ ! -f "${fullsavepath}" ]; then
